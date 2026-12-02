@@ -462,6 +462,28 @@ require_once get_stylesheet_directory() . '/inc/awt-modal.php';
 
 
 /**
+ * Change Browser Tab Titles for Search Results
+ */
+add_filter( 'pre_get_document_title', function( $title ) {
+
+    if ( ! is_search() ) {
+        return $title;
+    }
+
+    $search_term = get_search_query();
+    $post_type   = get_query_var( 'post_type' );
+    $site_title  = get_bloginfo( 'name' );
+
+    if ( $post_type === 'trips' ) {
+        return 'Trip Results - ' . $search_term . ' - ' . $site_title;
+    }
+
+    return 'Search Results - ' . $search_term . ' - ' . $site_title;
+
+}, 9999 );
+
+
+/**
  * Route Tours to bespoke single template when selected via ACF/meta.
  * Field: tour_template_type (standard|bespoke)
  */

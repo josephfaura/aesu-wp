@@ -20,7 +20,7 @@ get_header(); ?>
 $show_banner = false;
 
 if ( have_rows('slider', get_queried_object_id()) ) :
-    the_row();
+    the_row(); // ← advance to FIRST slide only
 
     $image    = get_sub_field('slide_image');
     $title    = get_sub_field('slide_title');
@@ -64,7 +64,6 @@ endif;
     <div class="no-banner"></div>
 
 <?php endif; ?>
-
     
     <div class="container">
         <article class="full-width" style="width:100%;max-width:100%;">
